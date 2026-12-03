@@ -1,6 +1,14 @@
-h1
-{
-    /*property: value;*/
-    color: red;
 
+h1 {
+    color: red;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    
+}
+
+button {
+    padding: 10px 20px;
+   
 }
