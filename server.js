@@ -16,7 +16,15 @@ var users=[
         "name": "Jane Doe",
         "gender": "Female",
         "image": "jane.png", 
-    }]
+    },
+    {
+        "id":3,
+        "name": "Taylor Swift",
+        "gender": "Female",
+        "image": "taylor.jpg", 
+    }
+
+]
     var nextId=3;
     function findIndex(id)
     {
@@ -29,10 +37,24 @@ var users=[
         }
         return -1;
     }
+     app.get("/api/users/randomuser",function(req,res)
+{
+    if(users.length===0)
+    {
+        return res.status(404).json({
+            "message":"No users Available"
+        })
+
+    }
+    var randindex=Math.floor(Math.random()*users.length);
+    return res.json(users[randindex])
+})
+    
     app.get("/api/users",function(req,res)
     {
         return res.status(200).json(users);
     })
+   
     app.get("/api/users/:id",function(req,res){
         var id=Number(req.params.id);
         var index=findIndex(id);
@@ -44,6 +66,8 @@ var users=[
         }
         return res.json(users[index]);
     })
+    
+
     app.post("/api/users",function(req,res)
 {
     if(!req.body.name || !req.body.gender)
@@ -67,6 +91,59 @@ var users=[
     });
    
 })
+app.patch("/api/users/:id",function(req,res)
+{
+     var id=Number(req.params.id);
+        var index=findIndex(id);
+        if(index===-1)
+        {
+          return  res.status(404).json({
+            "message":"User not found with id:"+id
+           });
+        }
+        if(req.body.name)
+        {
+ users[index].name=req.body.name;
+        }
+        if(req.body.gender)
+        {
+users[index].gender=req.body.gender;
+        }
+        if(req.body.image)
+        {
+            users[index].image=req.body.image;
+
+        }
+        return res.status(201).json({
+            "message":"User has been Updated Successfully",
+            "updateduser":users[index]
+        })
+      
+       
+    });
+    app.delete("/api/users/:id",function(req,res)
+{
+   var id=Number(req.params.id);
+   var index=findIndex(id);
+   if(index===-1)
+   {
+    return res.status(404).json(
+        {
+            "message":"User not found"
+
+        }
+        
+    );
+
+   }
+   delete users[index];
+   return res.status(200).json({
+    "messgae":"Deleted Successfully"
+   });
+})
+
+
+
     
 
 app.listen(port,function()
