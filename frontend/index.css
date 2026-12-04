@@ -38,3 +38,23 @@ h1 {
     color: white;
 
 }
+.navbar
+{
+    
+    border-style:solid;
+    border-width:2px;
+    padding:8px ;
+    background-color: orange;
+    word-spacing: 18px;
+    text-align: center;
+    
+    
+    
+}
+.navbar a
+{
+    text-decoration:none;
+    color:green;
+    
+}
+
